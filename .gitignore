@@ -1,0 +1,9 @@
+# dados de cliente nunca vão para o git
+*.pdf
+*.PDF
+*.csv
+*.json
+*.xlsx
+clientes/
+teste/
+.DS_Store

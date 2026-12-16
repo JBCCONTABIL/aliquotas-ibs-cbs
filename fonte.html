@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alíquotas de CBS e IBS — JBC Assessoria Contábil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2B2E33;--mut:#5C6574;--line:#CFD2D8;--v1:#990024;--l2:#F5F5F5;--ok:#007A3D;--bad:#B00020;--warn:#8A5A00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Lato,Arial,sans-serif}
+.in{max-width:1040px;margin:0 auto;padding:0 20px}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+header img{height:34px}header span{font-size:14px;color:var(--mut)}
+nav{background:var(--v1);color:#fff;position:sticky;top:0;z-index:2}
+nav ol{display:flex;gap:4px;list-style:none;margin:0 auto;padding:0 12px;max-width:1040px}
+nav button{min-height:48px;background:none;border:0;border-bottom:4px solid transparent;color:#fff;font:400 15px Lato,Arial,sans-serif;cursor:pointer;padding:4px 18px 0}
+nav button[aria-current]{font-weight:900;border-bottom-color:#fff}
+main.in{padding-top:32px;padding-bottom:64px}
+h1{font-size:30px;line-height:1.15;font-weight:900;margin:0 0 8px;text-wrap:balance}
+h2{font-size:20px;line-height:1.25;margin:36px 0 6px}
+h3{font-size:16px;margin:0 0 4px}
+p{margin:0 0 12px}.lead{color:var(--mut);margin-bottom:24px;max-width:68ch}
+.hint{display:block;font-size:14px;color:var(--mut);margin:0 0 8px}
+label.f{display:block;font-weight:700;margin:0 0 6px}
+input[type=text],input[type=month],select{width:100%;font:16px Lato,Arial,sans-serif;padding:10px 12px;min-height:46px;border:1px solid #8D95A3;border-radius:6px;background:#fff;color:inherit}
+:is(input,select,button,a,summary):focus-visible{outline:3px solid #CC143F;outline-offset:2px}
+nav button:focus-visible{outline-color:#fff;outline-offset:-5px}
+.row{display:grid;gap:16px;grid-template-columns:repeat(12,1fr);align-items:end}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.btn{min-height:46px;padding:0 20px;border-radius:6px;border:1px solid var(--v1);background:var(--v1);color:#fff;font:700 16px Lato,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn.s{background:#fff;color:var(--v1)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.lnk{text-align:left;background:none;border:0;color:var(--v1);font:700 15px Lato,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:0;min-height:36px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.drop{border:2px dashed #8D95A3;border-radius:10px;padding:22px;text-align:center;background:var(--l2);cursor:pointer}
+.drop.on{border-color:var(--v1);background:#fff}
+.drop b{display:block;font-size:17px}.drop span{color:var(--mut);font-size:14px}
+.box{border:1px solid var(--line);border-radius:10px;padding:20px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #8D95A3;border-radius:6px;cursor:pointer;font-size:15px}
+.ch label:has(:checked){border-color:var(--v1);box-shadow:inset 0 0 0 1px var(--v1);font-weight:700}
+input[type=checkbox]{accent-color:var(--v1);width:18px;height:18px;margin:0;flex:none}
+.rec{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 14px}
+.rec label{font-size:13px;color:var(--mut);display:block;margin-bottom:2px}
+.rec input{min-height:40px;padding:7px 10px;font-size:15px;text-align:right}
+.rec .o{font-size:11.5px;color:var(--mut);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec .miss input{border-color:var(--bad);background:#FFF5F6}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
+.card{border:1px solid var(--line);border-top:5px solid var(--v1);border-radius:10px;padding:16px 18px}
+.card .an{font-weight:700}.card .an small{font-weight:400;color:var(--mut)}
+.card .big{display:flex;gap:22px;margin:10px 0 6px}
+.card .big div span{display:block;font-size:13px;color:var(--mut)}
+.card .big div b{font-size:26px;font-weight:900;color:var(--v1)}
+.card .det{font-size:14px;color:var(--mut)}
+.kpi{display:flex;flex-wrap:wrap;gap:28px;margin:6px 0 0}
+.kpi div span{display:block;font-size:13px;color:var(--mut)}.kpi div b{font-size:20px}
+.al{list-style:none;padding:0;margin:14px 0 0}
+.al li{padding:10px 14px;border-radius:8px;margin-top:8px;font-size:15px;display:flex;gap:10px}
+.al .falta{background:#FDECEE;color:#7A0016}.al .atencao{background:#FFF4D6;color:#5E4200}.al .info{background:var(--l2);color:var(--ink)}
+.al li b{flex:none}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--v1);color:#fff;text-align:left;font-weight:700;padding:10px 10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tbody tr:hover{background:var(--l2)}
+.scroll{overflow-x:auto}
+details{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;font-weight:700}
+details li{margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;font-size:15px;max-width:90vw;z-index:9}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}footer .in{padding-top:20px;padding-bottom:32px}
+[hidden]{display:none!important}
+#doc{display:none}
+@media(max-width:760px){.c3,.c4,.c5,.c6,.c8{grid-column:span 12}.rec{grid-template-columns:repeat(3,1fr)}h1{font-size:26px}header span{display:none}}
+
+/* ---------- comunicado (impressão) ---------- */
+@page{size:A4;margin:14mm 16mm}
+@media print{
+ body>*:not(#doc){display:none!important}
+ #doc{display:block;font:11pt/1.5 Lato,Arial,sans-serif;color:#2B2E33}
+ #doc .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #990024;padding-bottom:10px;margin-bottom:22px}
+ #doc .top img{height:30px}
+ #doc .top span{font-size:9pt;color:#5C6574;text-align:right}
+ #doc h1{font-size:20pt;margin:0 0 2px}
+ #doc .per{color:#990024;font-size:12pt;margin:0 0 16px}
+ #doc .emp{font-weight:700;font-size:12pt;margin:0}
+ #doc .cnpj{color:#5C6574;font-size:10pt;margin:0 0 18px}
+ #doc table{font-size:11pt;margin-bottom:6px}
+ #doc th{background:#990024!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:8px 10px}
+ #doc td{padding:10px;border-bottom:1px solid #CFD2D8}
+ #doc td.n{font-weight:900;font-size:13pt}
+ #doc h2{font-size:12.5pt;color:#990024;margin:20px 0 4px}
+ #doc .leg{font-size:8.5pt;color:#5C6574;margin-top:22px}
+ #doc .ass{margin-top:30px}
+ #doc .rod{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;font-size:8.5pt;color:#5C6574;border-top:1px solid #CFD2D8;padding-top:6px}
+}
+</style>
+</head>
+<body>
+<header><div class="in"><img src="__LOGO__" alt="JBC Assessoria Contábil"><span>Alíquotas de CBS e IBS · Simples Nacional</span></div></header>
+<nav aria-label="Telas"><ol>
+ <li><button data-v="cli" aria-current="page">Cliente</button></li>
+ <li><button data-v="mes">Resumo do mês</button></li>
+</ol></nav>
+<main class="in" id="m"></main>
+<footer><div class="in">JBC Assessoria Contábil · Departamento Fiscal<br>Tudo fica salvo só neste navegador. Nenhum dado é enviado para a internet.</div></footer>
+<div id="doc"></div>
+<input type="file" id="arq" accept="application/pdf" multiple hidden>
+
+<script>__PDFJS__</script>
+<script type="text/plain" id="pdfw">__WORKER__</script>
+<script>
+"use strict";
+/* ================= regras (LC 214/2025, Anexo XVIII: tabelas de 2027 e 2028) ================= */
+// [limite da faixa, alíquota nominal, parcela a deduzir, % CBS, % IBS]
+const T={
+ I:[[180000,.040,0,.1533,.0017],[360000,.073,5940,.1533,.0017],[720000,.095,13860,.1533,.0017],[1800000,.107,22500,.1533,.0017],[3600000,.143,87300,.1533,.0017],[4800000,.189,378000,.3402,0]],
+ II:[[180000,.045,0,.1385,.0015],[360000,.078,5940,.1385,.0015],[720000,.100,13860,.1385,.0015],[1800000,.112,22500,.1385,.0015],[3600000,.147,85500,.1385,.0015],[4800000,.299,720000,.2522,0]],
+ III:[[180000,.060,0,.1543,.0017],[360000,.112,9360,.1691,.0019],[720000,.135,17640,.1641,.0019],[1800000,.160,35640,.1641,.0019],[3600000,.210,125640,.1543,.0017],[4800000,.329,648000,.1929,0]],
+ IV:[[180000,.045,0,.2126,.0024],[360000,.090,8100,.2473,.0027],[720000,.102,12420,.2374,.0026],[1800000,.140,39780,.2275,.0025],[3600000,.220,183780,.2176,.0024],[4800000,.329,828000,.2470,0]],
+ V:[[180000,.155,0,.1696,.0019],[360000,.180,4500,.1696,.0019],[720000,.195,9900,.1795,.0020],[1800000,.205,17100,.1894,.0021],[3600000,.230,62100,.1696,.0019],[4800000,.304,540000,.1978,0]]};
+// 5ª faixa com ISS fixo em 5%: [efetiva a partir da qual vale, % CBS, % IBS] sobre (efetiva − 5%)
+const ISS5={III:[.1493,.2320,.0026],IV:[.125,.3627,.0040]};
+const NOMEAN={I:'Anexo I — comércio',II:'Anexo II — indústria',III:'Anexo III — serviços',IV:'Anexo IV — serviços',V:'Anexo V — serviços'};
+const OPAN=[['I','I — comércio'],['II','II — indústria'],['III','III — serviços'],['IV','IV — serviços'],['V','V — serviços'],['III/V','III ou V (fator r)']];
+const PRIMEIRO='2027-01',ULTIMO='2028-12';
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+
+const mk=(a,m)=>a+'-'+String(m).padStart(2,'0');
+const add=(k,n)=>{const[a,m]=k.split('-').map(Number),t=a*12+m-1+n;return mk(Math.floor(t/12),t%12+1)};
+const mt=k=>k.slice(5)+'/'+k.slice(0,4);
+const mx=k=>MESES[+k.slice(5)-1]+'/'+k.slice(0,4);
+// RBT12 do mês das notas: os 12 meses antes do mês anterior (M−13 a M−2) — LC 123, art. 18, §§ 1º e 1º-A
+const janela=k=>{const r=[];for(let n=13;n>=2;n--)r.push(add(k,-n));return r};
+
+function aliq(an,rbt){
+ const t=T[an],k=t.findIndex(f=>rbt<=f[0]);
+ if(k<0)return null;
+ const[,nom,ded,pc,pi]=t[k],ef=rbt<=0?nom:(rbt*nom-ded)/rbt;
+ let cbs=ef*pc,ibs=ef*pi,obs='';
+ if(k===4&&ISS5[an]&&ef>ISS5[an][0]){cbs=(ef-.05)*ISS5[an][1];ibs=(ef-.05)*ISS5[an][2];obs='5ª faixa com ISS fixo em 5%: CBS e IBS sobre (alíquota efetiva − 5%).'}
+ if(k===5)obs='6ª faixa: o IBS sai do DAS e é pago pelo regime regular; a alíquota traz só a CBS.';
+ return{an,faixa:k+1,nom,ef,cbs,ibs,tot:cbs+ibs,obs};
+}
+
+/* ================= utilidades ================= */
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=t=>{if(typeof t==='number')return t;const s=String(t??'').trim();if(!s)return NaN;const n=parseFloat(s.replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return n};
+const brl=v=>v==null||isNaN(v)?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=(v,c=4)=>v==null||isNaN(v)?'—':(v*100).toFixed(c).replace('.',',')+'%';
+const raiz=c=>String(c||'').replace(/\D/g,'').slice(0,8);
+const uid=()=>Math.random().toString(36).slice(2,10);
+const hoje=new Date(),proxMes=add(mk(hoje.getFullYear(),hoje.getMonth()+1),1);
+
+/* ================= estado ================= */
+const KEY='jbc-aliquotas-ibs-v1';
+let S={mes:proxMes<PRIMEIRO?PRIMEIRO:proxMes>ULTIMO?ULTIMO:proxMes,clientes:[],atual:null,ass:'JBC Assessoria Contábil · Departamento Fiscal'};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.clientes))S={...S,...x}}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){toast('Não consegui salvar neste navegador.')}};
+const novoCliente=()=>({id:uid(),nome:'',cnpj:'',anexos:[],fr:'',frOrig:'',inicio:'',rec:{},ext:{},ativ:[]});
+const atual=()=>S.clientes.find(c=>c.id===S.atual);
+let view='cli';
+
+/* ================= cálculo ================= */
+function calc(c,mes,comAnt=true){
+ const R={jan:janela(mes),al:[],linhas:[],rbt:null,prop:false,meses:12,pronto:false};
+ const al=(g,t)=>{if(!R.al.some(a=>a[1]===t))R.al.push([g,t])};
+ if(mes<PRIMEIRO||mes>ULTIMO){al('falta','Só há tabela para 2027 e 2028.');return R}
+ const cons=R.jan.filter(m=>!(c.inicio&&m<c.inicio));
+ const falt=cons.filter(m=>!c.rec[m]||isNaN(c.rec[m].v));
+ if(falt.length)al('falta','Falta a receita de '+falt.map(mt).join(', ')+'. Leia o extrato do PGDAS-D de um desses meses (ou posterior) ou digite o valor. Se a empresa abriu nesse período, informe o início das atividades.');
+ else if(!cons.length){R.rbt=0;R.prop=true;R.meses=0;al('atencao','A empresa começou depois da janela: o RBT12 vem da receita do próprio mês. Usei a 1ª faixa, que vale enquanto a receita proporcional ficar até R$ 180 mil.')}
+ else{const s=cons.reduce((a,m)=>a+c.rec[m].v,0);
+  if(cons.length<12){R.prop=true;R.meses=cons.length;R.rbt=s/cons.length*12;al('info',`Início de atividade em ${mt(c.inicio)}: RBT12 proporcional (média de ${cons.length} ${cons.length>1?'meses':'mês'} × 12; LC 123, art. 18, § 2º).`)}
+  else R.rbt=s}
+ if(cons.some(m=>(c.ext||{})[m]>0))al('info','Há receita de exportação na janela: ela fica fora do RBT12 das notas do mercado interno, e exportação não leva CBS/IBS.');
+ if(!c.anexos.length)al('falta','Marque o anexo da atividade.');
+ const fr=c.fr===''||c.fr==null||isNaN(num(c.fr))?null:num(c.fr)/100;
+ if(c.anexos.includes('III/V')){
+  if(fr==null)al('falta','Informe o fator r para decidir entre Anexo III e V.');
+  else if(fr>=.25&&fr<=.31)al('atencao',`Fator r de ${pct(fr,2)}, perto dos 28%: confira antes de enviar.`);
+  if(fr!=null&&c.frOrig)al('info',`Fator r ${c.frOrig}. O certo é o do PA das notas (folha de ${mt(add(mes,-13))} a ${mt(add(mes,-2))} ÷ RBT12): ajuste se já tiver o cálculo.`);
+ }
+ for(const a of c.anexos){
+  const us=a!=='III/V'?[[a,'']]:fr==null?[['III','se fator r ≥ 28%'],['V','se fator r < 28%']]:[[fr>=.28-1e-9?'III':'V','fator r de '+pct(fr,2)]];
+  for(const[an,o]of us){
+   const x=R.rbt==null?null:aliq(an,R.rbt);
+   R.linhas.push({an,o,a:x,ant:null});
+   if(R.rbt!=null&&!x)al('falta','RBT12 acima de R$ 4,8 milhões: a empresa sai do Simples Nacional.');
+   else if(x&&x.faixa===6)al('atencao','RBT12 acima de R$ 3,6 milhões: o IBS sai do DAS e é pago pelo regime regular. A alíquota aqui traz só a CBS.');
+   if(x&&x.obs&&x.faixa===5)al('info',x.obs);
+  }
+ }
+ if(comAnt){const p=calc(c,add(mes,-1),false);
+  for(const l of R.linhas){const q=p.linhas.find(z=>z.an===l.an);l.ant=q?q.a:null;
+   if(l.a&&l.ant&&l.a.faixa!==l.ant.faixa)al('info',`Anexo ${l.an}: passou da ${l.ant.faixa}ª para a ${l.a.faixa}ª faixa em relação a ${mt(add(mes,-1))}.`)}}
+ R.pronto=R.rbt!=null&&R.linhas.length>0&&R.linhas.every(l=>l.a)&&!R.al.some(a=>a[0]==='falta');
+ return R;
+}
+
+/* ================= leitura do extrato do PGDAS-D ================= */
+pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([document.getElementById('pdfw').textContent],{type:'text/javascript'}));
+async function textoDoPDF(file){
+ const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+ const linhas=[];
+ for(let p=1;p<=pdf.numPages;p++){
+  const tc=await (await pdf.getPage(p)).getTextContent();
+  const it=tc.items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width||0})).sort((a,b)=>b.y-a.y||a.x-b.x);
+  let cur=[],y=null;
+  // pedaços colados (sem espaço visível entre eles) não ganham espaço, para não quebrar números
+  const fecha=()=>{if(cur.length){cur.sort((a,b)=>a.x-b.x);let t='';cur.forEach((i,k)=>{t+=(k&&i.x-(cur[k-1].x+cur[k-1].w)>1?' ':'')+i.s});linhas.push(t.replace(/\s+/g,' ').trim())}cur=[]};
+  for(const i of it){if(y!==null&&Math.abs(i.y-y)>2.5)fecha();if(!cur.length)y=i.y;cur.push(i)}
+  fecha();
+ }
+ return linhas.join('\n');
+}
+const V='\\(?-?\\d{1,3}(?:\\.\\d{3})*,\\d{2}\\)?|\\(?-?\\d+,\\d{2}\\)?';
+const val=s=>{const t=s.trim(),neg=/^[(-]/.test(t);const n=parseFloat(t.replace(/[()-]/g,'').replace(/\./g,'').replace(',','.'));return neg?-n:n};
+function sec(t,a,b){const m=a.exec(t);if(!m)return'';const r=t.slice(m.index+m[0].length),j=r.search(b);return j<0?r:r.slice(0,j)}
+function pares(s){const o={};for(const m of s.matchAll(new RegExp('(\\d{2})/(\\d{4})\\s*('+V+')','g')))o[m[2]+'-'+m[1]]=val(m[3]);return o}
+// atividade do PGDAS-D → anexo ("III/V" = sujeita ao fator r)
+const ATIV=[[/revenda de mercadorias\W+(?:exceto|que n[aã]o)/i,'I'],[/industrializad\w+ pelo contribuinte\W+(?:exceto|que n[aã]o)/i,'II'],
+ [/loca[cç][aã]o de bens m[oó]veis/i,'III'],[/(?<!n[aã]o )sujeit\w*\s+ao\s+fator/i,'III/V'],[/tributad\w*\s+(?:pelo|no)\s+anexo\s+(III|IV|V)\b/i,null]];
+const EXPORT=/(?<!exceto )para o exterior/i;
+function anexosDe(ativ){const r=[];for(const l of ativ)for(const[re,an]of ATIV){const m=re.exec(l);if(m){const a=an||m[1].toUpperCase();if(!r.includes(a))r.push(a);break}}return r}
+function lerExtrato(t){
+ if(!/Simples Nacional\s*-\s*Declarat/i.test(t)&&!/RBT12/.test(t))throw new Error('não parece um extrato do PGDAS-D');
+ const cnpj=(t.match(/CNPJ Matriz:\s*([\d./-]+)/)||[])[1],pa=t.match(/Per[ií]odo de Apura[cç][aã]o(?: \(PA\))?:\s*\d{2}\/(\d{2})\/(\d{4})/);
+ if(!cnpj||!pa)throw new Error('não achei o CNPJ ou o período de apuração');
+ const nome=((t.match(/Nome [Ee]mpresarial:\s*(\S.*?)\s*$/m)||[])[1]||'').trim();
+ const rpa=t.match(/Receita Bruta do PA \(RPA\).*$/m),vs=rpa?[...rpa[0].matchAll(new RegExp(V,'g'))].map(x=>val(x[0])):[];
+ const tr=t.match(/transmiss[aã]o da Declara[cç][aã]o:\s*(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}:\d{2}:\d{2})/);
+ const fr=(t.match(/Fator r\s*=\s*(-?\d+(?:[.,]\d+)?)/)||[])[1];
+ const ativ=[...new Set(t.split('\n').filter(l=>ATIV.some(([re])=>re.test(l))||EXPORT.test(l)))];
+ return{cnpj,pa:pa[2]+'-'+pa[1],nome,
+  rpaInt:vs.length>=3?vs[0]:vs.length?vs[vs.length-1]:null,rpaExt:vs.length>=3?vs[1]:0,
+  int:pares(sec(t,/2\.2\.1\)/,/2\.2\.2\)/)),ext:pares(sec(t,/2\.2\.2\)/,/2\.3\)/)),
+  fr:fr!=null?parseFloat(fr.replace(',','.')):null,ativ,trans:tr?`${tr[3]}-${tr[2]}-${tr[1]} ${tr[4]}`:''};
+}
+function juntar(e){
+ let c=S.clientes.find(x=>raiz(x.cnpj)===raiz(e.cnpj));
+ const nova=!c;
+ if(nova){c=novoCliente();S.clientes.push(c)}
+ if(!c.cnpj)c.cnpj=e.cnpj;
+ if(!c.nome&&e.nome)c.nome=e.nome;
+ const marca=`extrato ${mt(e.pa)}`;
+ // vale o extrato mais novo; o RPA do próprio PA prevalece sobre a lista de meses anteriores de outro extrato
+ const peso=o=>!o?-1:o.startsWith('digitado')?3:0;
+ for(const[m,v]of Object.entries(e.int)){const o=c.rec[m];if(o&&(o.rpa||peso(o.o)===3||(o.pa&&o.pa>e.pa)))continue;c.rec[m]={v,o:marca,pa:e.pa}}
+ if(e.rpaInt!=null){const o=c.rec[e.pa];if(!(o&&peso(o.o)===3)&&!(o&&o.rpa&&o.trans>e.trans))c.rec[e.pa]={v:e.rpaInt,o:`RPA ${mt(e.pa)}`,pa:e.pa,rpa:1,trans:e.trans}}
+ c.ext=c.ext||{};for(const[m,v]of Object.entries(e.ext))c.ext[m]=v;if(e.rpaExt)c.ext[e.pa]=e.rpaExt;
+ c.ativ=[...new Set([...(c.ativ||[]),...e.ativ])];
+ if(!c.anexos.length)c.anexos=anexosDe(c.ativ);
+ if(e.fr!=null&&(c.fr===''||(c.frOrig&&c.frPA&&c.frPA<=e.pa))){c.fr=(e.fr*100).toFixed(2).replace('.',',');c.frOrig=`tirado do extrato do PA ${mt(e.pa)}`;c.frPA=e.pa}
+ return{c,nova};
+}
+async function lerArquivos(files){
+ const ok=[],ruins=[];let ultimo=null;
+ for(const f of files){
+  try{const e=lerExtrato(await textoDoPDF(f));const{c,nova}=juntar(e);ultimo=c;ok.push(`${c.nome||c.cnpj}: PA ${mt(e.pa)}${nova?' (cliente novo)':''}`)}
+  catch(err){ruins.push(`${f.name}: ${err.message||err}`)}
+ }
+ if(ultimo&&files.length===1)S.atual=ultimo.id;else if(ultimo&&!atual())S.atual=ultimo.id;
+ save();render();
+ toast((ok.length?`${ok.length} extrato(s) lido(s). `:'')+(ruins.length?`Não li: ${ruins.join('; ')}`:''),ruins.length?9000:4000);
+ if(files.length>1&&ok.length)irPara('mes');
+}
+
+/* ================= telas ================= */
+const m=document.getElementById('m');
+function irPara(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));render();scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>irPara(b.dataset.v));
+const opMeses=()=>{const r=[];for(let k=PRIMEIRO;k<=ULTIMO;k=add(k,1))r.push(k);return r};
+const selMes=()=>`<label class="f" for="mes">Mês das notas</label><select id="mes">${opMeses().map(k=>`<option value="${k}"${k===S.mes?' selected':''}>${mx(k)}</option>`).join('')}</select>`;
+const dropZone=t=>`<div class="drop" id="drop" tabindex="0" role="button"><b>${t}</b><span>Arraste aqui ou clique para escolher. Pode mandar vários de uma vez, de clientes diferentes: cada um vai para o cliente certo pelo CNPJ.</span></div>`;
+const ALIC={falta:'Falta',atencao:'Atenção',info:'Nota'};
+const alertas=R=>R.al.length?`<ul class="al">${R.al.sort((a,b)=>['falta','atencao','info'].indexOf(a[0])-['falta','atencao','info'].indexOf(b[0])).map(([g,t])=>`<li class="${g}"><b>${ALIC[g]}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:'';
+const seta=l=>!l.a||!l.ant?'':l.a.tot>l.ant.tot+1e-9?' ▲':l.a.tot<l.ant.tot-1e-9?' ▼':' =';
+
+function telaCliente(){
+ const c=atual();
+ let h=`<h1>Alíquotas de CBS e IBS para a nota fiscal</h1>
+ <p class="lead">A partir de janeiro/2027 a nota da empresa do Simples informa o percentual de CBS e IBS que o cliente dela pode aproveitar como crédito. O percentual muda todo mês: usa a receita dos 12 meses antes do mês anterior (para as notas de ${mx(S.mes)}, de ${mx(janela(S.mes)[0])} a ${mx(janela(S.mes)[11])}).</p>
+ <div class="row"><div class="c4">${selMes()}</div>
+ <div class="c5"><label class="f" for="cli">Cliente</label><select id="cli"><option value="">— escolher —</option>${[...S.clientes].sort((a,b)=>(a.nome||a.cnpj).localeCompare(b.nome||b.cnpj)).map(x=>`<option value="${x.id}"${x.id===S.atual?' selected':''}>${esc(x.nome||x.cnpj||'(sem nome)')}</option>`).join('')}</select></div>
+ <div class="c3"><button class="btn s" id="novo" style="width:100%;justify-content:center">Novo cliente</button></div></div>
+ <div style="margin-top:20px">${dropZone('Ler extrato do PGDAS-D (PDF)')}</div>`;
+ if(!c){h+=`<p class="hint" style="margin-top:18px">Leia o extrato do PGDAS-D de ${mt(janela(S.mes)[11])} (ou posterior) ou clique em <b>Novo cliente</b> para digitar a receita.</p>`;return h+comoCalcula()}
+ const R=calc(c,S.mes);
+ h+=`<h2>Empresa</h2><div class="row"><div class="c8"><label class="f" for="nome">Nome</label><input type="text" id="nome" value="${esc(c.nome)}"></div>
+ <div class="c4"><label class="f" for="cnpj">CNPJ</label><input type="text" id="cnpj" value="${esc(c.cnpj)}" inputmode="numeric"></div></div>
+ <h2>Anexo</h2><span class="hint">${c.ativ&&c.ativ.length?'Pelas atividades do extrato. Confira.':'Marque a(s) atividade(s) da empresa.'}</span>
+ <div class="ch" id="anexos">${OPAN.map(([v,l])=>`<label><input type="checkbox" value="${v}"${c.anexos.includes(v)?' checked':''}>${l}</label>`).join('')}</div>
+ <div class="row" style="margin-top:14px;align-items:start"><div class="c4"${c.anexos.includes('III/V')?'':' hidden'}><label class="f" for="fr">Fator r (%)</label><input type="text" id="fr" value="${esc(c.fr)}" inputmode="decimal" placeholder="ex.: 30,5"><span class="hint">${esc(c.frOrig||'')}</span></div>
+ <div class="c4"><label class="f" for="ini">Início das atividades</label><input type="month" id="ini" value="${esc(c.inicio)}"><span class="hint">Só se a empresa abriu há menos de 13 meses.</span></div></div>
+ <h2>Receita bruta do mercado interno</h2><span class="hint">Vem dos extratos. Pode digitar ou corrigir: o valor digitado não é trocado por extrato.</span>
+ <div class="rec">${R.jan.map(k=>{const r=c.rec[k],fora=c.inicio&&k<c.inicio;return`<div class="${!r&&!fora?'miss':''}"><label for="r${k}">${mt(k)}</label><input type="text" id="r${k}" data-m="${k}" value="${fora?'':r?brl(r.v):''}" inputmode="decimal"${fora?' disabled placeholder="antes do início"':''}><span class="o" title="${esc(r?r.o:'')}">${fora?'fora (início)':r?esc(r.o):'falta'}</span></div>`}).join('')}</div>
+ <h2>Alíquotas para as notas de ${mx(S.mes)}</h2>
+ <div class="kpi"><div><span>RBT12${R.prop?' (proporcional)':''}</span><b>R$ ${brl(R.rbt)}</b></div><div><span>Situação</span><b class="${R.pronto?'ok':'no'}">${R.pronto?'Pronto para enviar':'Falta informação'}</b></div></div>
+ <div class="res">${R.linhas.map(l=>`<div class="card"><div class="an">${NOMEAN[l.an]}${l.o?` <small>· ${esc(l.o)}</small>`:''}</div>
+  <div class="big"><div><span>CBS</span><b>${pct(l.a&&l.a.cbs)}</b></div><div><span>IBS</span><b>${pct(l.a&&l.a.ibs)}</b></div></div>
+  <div class="det">${l.a?`${l.a.faixa}ª faixa · alíquota efetiva ${pct(l.a.ef,2)} · total ${pct(l.a.tot)}${l.ant?` · mês anterior ${pct(l.ant.tot)}${seta(l)}`:''}`:'—'}</div></div>`).join('')}</div>
+ ${alertas(R)}
+ <div class="bar"><button class="btn" id="com"${R.pronto?'':' disabled'}>Gerar comunicado (PDF)</button>
+ <button class="lnk" id="apaga">Apagar este cliente</button></div>
+ ${R.pronto?'':'<span class="hint" style="margin-top:8px">O comunicado só sai quando não há nenhum item “Falta”.</span>'}`;
+ return h+comoCalcula();
+}
+
+function telaMes(){
+ const rs=S.clientes.map(c=>({c,R:calc(c,S.mes)})).sort((a,b)=>(a.c.nome||a.c.cnpj).localeCompare(b.c.nome||b.c.cnpj));
+ const prontos=rs.filter(x=>x.R.pronto).length;
+ let h=`<h1>Resumo do mês</h1><p class="lead">Todos os clientes salvos neste navegador, com as alíquotas das notas de ${mx(S.mes)}. Leia aqui os extratos do mês de uma vez.</p>
+ <div class="row"><div class="c4">${selMes()}</div><div class="c8"><div class="kpi"><div><span>Clientes</span><b>${rs.length}</b></div><div><span>Prontos para enviar</span><b class="ok">${prontos}</b></div><div><span>Com falta</span><b class="${rs.length-prontos?'no':''}">${rs.length-prontos}</b></div></div></div></div>
+ <div style="margin-top:20px">${dropZone('Ler extratos do PGDAS-D do mês (PDF)')}</div>`;
+ if(!rs.length)return h+'<p class="hint" style="margin-top:18px">Nenhum cliente ainda.</p>';
+ h+=`<div class="scroll" style="margin-top:24px"><table><thead><tr><th>Cliente</th><th class="n">RBT12</th><th>Anexo</th><th class="n">Faixa</th><th class="n">CBS</th><th class="n">IBS</th><th class="n">Total</th><th>Situação</th><th></th></tr></thead><tbody>`;
+ for(const{c,R}of rs){
+  const ls=R.linhas.length?R.linhas:[null];
+  ls.forEach((l,i)=>{h+=`<tr>${i?'<td></td><td></td>':`<td><button class="lnk" data-abre="${c.id}">${esc(c.nome||c.cnpj||'(sem nome)')}</button></td><td class="n">${brl(R.rbt)}${R.prop?'*':''}</td>`}
+   <td>${l?l.an:'—'}</td><td class="n">${l&&l.a?l.a.faixa+'ª':'—'}</td><td class="n">${pct(l&&l.a&&l.a.cbs)}</td><td class="n">${pct(l&&l.a&&l.a.ibs)}</td><td class="n">${pct(l&&l.a&&l.a.tot)}${l?seta(l):''}</td>
+   ${i?'<td></td><td></td>':`<td>${R.pronto?'<span class="ok">Pronto</span>':`<span class="no">${esc((R.al.find(a=>a[0]==='falta')||['',''])[1].split('.')[0])}</span>`}</td><td>${R.pronto?`<button class="lnk" data-com="${c.id}">Comunicado</button>`:''}</td>`}</tr>`});
+ }
+ h+=`</tbody></table></div><p class="hint" style="margin-top:8px">* RBT12 proporcional (início de atividade). ▲▼ = maior ou menor que no mês anterior.</p>
+ <div class="bar"><button class="btn" id="csv">Baixar planilha (abre no Excel)</button><button class="btn s" id="exp">Exportar clientes</button><button class="btn s" id="imp">Importar clientes</button><input type="file" id="impf" accept="application/json" hidden></div>
+ <span class="hint" style="margin-top:8px">Os clientes ficam só neste navegador. Para passar para outro computador, exporte aqui e importe lá.</span>
+ <div class="row" style="margin-top:24px"><div class="c8"><label class="f" for="ass">Assinatura do comunicado</label><input type="text" id="ass" value="${esc(S.ass)}"></div></div>`;
+ return h;
+}
+
+function comoCalcula(){return`<details><summary>Como calcula</summary><ul>
+<li><b>O que vai na nota:</b> o percentual e o valor de CBS e IBS que o adquirente pode aproveitar como crédito (Res. CGSN 140/2018, arts. 59, § 4º, e 60, redação da Res. CGSN 196/2026). Se divergir, vale o PGDAS-D (art. 38-A, § 2º-A).</li>
+<li><b>Percentual</b> = alíquota efetiva da faixa × percentual de repartição da CBS (ou do IBS) no anexo. Alíquota efetiva = (RBT12 × alíquota nominal − parcela a deduzir) ÷ RBT12.</li>
+<li><b>RBT12</b> = receita do mercado interno dos 12 meses antes do mês anterior ao das notas (M−13 a M−2; LC 123, art. 18, §§ 1º, 1º-A e 15-A, redação da LC 214/2025). Exportação fica fora.</li>
+<li><b>Tabelas</b> de 2027 e 2028: Anexos I a V da LC 123, na redação do Anexo XVIII da LC 214/2025.</li>
+<li><b>5ª faixa dos Anexos III e IV</b> com alíquota efetiva acima de 14,93% / 12,5%: ISS fixo em 5% e CBS/IBS sobre (efetiva − 5%).</li>
+<li><b>6ª faixa</b> (acima de R$ 3,6 milhões): o IBS sai do DAS; a alíquota traz só a CBS.</li>
+<li><b>Início de atividade:</b> média dos meses de atividade na janela × 12 (LC 123, art. 18, § 2º).</li>
+<li><b>Anexo III ou V:</b> fator r ≥ 28% → III; abaixo → V. O fator r do extrato é o do PA dele, não o do mês das notas: confira.</li></ul></details>`}
+
+function render(){
+ m.innerHTML=view==='cli'?telaCliente():telaMes();
+ const q=s=>m.querySelector(s);
+ q('#mes').onchange=e=>{S.mes=e.target.value;save();render()};
+ const d=q('#drop');
+ if(d){const arq=document.getElementById('arq');d.onclick=()=>arq.click();d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();arq.click()}};
+  d.ondragover=e=>{e.preventDefault();d.classList.add('on')};d.ondragleave=()=>d.classList.remove('on');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('on');const fs=[...e.dataTransfer.files].filter(f=>/pdf$/i.test(f.name)||f.type==='application/pdf');if(fs.length)lerArquivos(fs)}}
+ if(view==='cli'){
+  q('#cli').onchange=e=>{S.atual=e.target.value||null;save();render()};
+  q('#novo').onclick=()=>{const c=novoCliente();S.clientes.push(c);S.atual=c.id;save();render();q('#nome')&&m.querySelector('#nome').focus()};
+  const c=atual();if(!c)return;
+  const muda=(fn,re=true)=>e=>{fn(e.target.value);save();if(re)render()};
+  q('#nome').onchange=muda(v=>c.nome=v.trim());
+  q('#cnpj').onchange=muda(v=>c.cnpj=v.trim());
+  q('#anexos').onchange=()=>{c.anexos=[...q('#anexos').querySelectorAll(':checked')].map(i=>i.value);save();render()};
+  if(q('#fr'))q('#fr').onchange=muda(v=>{c.fr=v.trim();c.frOrig=''});
+  q('#ini').onchange=muda(v=>c.inicio=v);
+  m.querySelectorAll('[data-m]').forEach(i=>i.onchange=()=>{const v=num(i.value);if(i.value.trim()===''){delete c.rec[i.dataset.m]}else if(!isNaN(v)){c.rec[i.dataset.m]={v,o:'digitado'}}save();render()});
+  q('#com').onclick=()=>comunicado(c);
+  q('#apaga').onclick=()=>{if(confirm(`Apagar ${c.nome||'este cliente'} deste navegador?`)){S.clientes=S.clientes.filter(x=>x!==c);S.atual=null;save();render()}};
+ }else{
+  m.querySelectorAll('[data-abre]').forEach(b=>b.onclick=()=>{S.atual=b.dataset.abre;save();irPara('cli')});
+  m.querySelectorAll('[data-com]').forEach(b=>b.onclick=()=>comunicado(S.clientes.find(c=>c.id===b.dataset.com)));
+  if(q('#csv'))q('#csv').onclick=planilha;
+  if(q('#ass'))q('#ass').onchange=e=>{S.ass=e.target.value;save()};
+  if(q('#exp'))q('#exp').onclick=()=>baixar(new Blob([JSON.stringify({clientes:S.clientes},null,1)],{type:'application/json'}),`clientes-aliquotas-ibs-cbs-${hoje.toISOString().slice(0,10)}.json`);
+  if(q('#imp')){const f=q('#impf');q('#imp').onclick=()=>f.click();f.onchange=async()=>{try{const x=JSON.parse(await f.files[0].text());let n=0;for(const c of x.clientes||[]){const i=S.clientes.findIndex(y=>raiz(y.cnpj)&&raiz(y.cnpj)===raiz(c.cnpj));if(i>=0)S.clientes[i]={...c,id:S.clientes[i].id};else S.clientes.push({...novoCliente(),...c,id:uid()});n++}save();render();toast(`${n} cliente(s) importado(s).`)}catch(_){toast('Arquivo inválido.')}}}
+ }
+}
+document.getElementById('arq').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)lerArquivos(fs)};
+
+/* ================= saídas ================= */
+function baixar(blob,nome){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function planilha(){
+ const L=[['Cliente','CNPJ','Mês das notas','RBT12','Proporcional','Anexo','Faixa','Alíquota efetiva','CBS na nota','IBS na nota','CBS + IBS','Total mês anterior','Pronto','Pendências']];
+ const p4=v=>v==null?'':(v*100).toFixed(4).replace('.',',');
+ for(const c of S.clientes){const R=calc(c,S.mes);for(const l of(R.linhas.length?R.linhas:[null]))
+  L.push([c.nome,c.cnpj,mt(S.mes),R.rbt==null?'':R.rbt.toFixed(2).replace('.',','),R.prop?'sim':'',l?l.an:'',l&&l.a?l.a.faixa:'',p4(l&&l.a&&l.a.ef),p4(l&&l.a&&l.a.cbs),p4(l&&l.a&&l.a.ibs),p4(l&&l.a&&l.a.tot),p4(l&&l.ant&&l.ant.tot),R.pronto?'sim':'não',R.al.filter(a=>a[0]!=='info').map(a=>a[1]).join(' | ')])}
+ const csv='\ufeff'+L.map(r=>r.map(v=>{const s=String(v??'');return/[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n');
+ baixar(new Blob([csv],{type:'text/csv;charset=utf-8'}),`Aliquotas_CBS_IBS_${S.mes.slice(5)}-${S.mes.slice(0,4)}.csv`);
+}
+function comunicado(c){
+ const R=calc(c,S.mes);if(!R.pronto)return;
+ const[a,mm]=S.mes.split('-').map(Number),ult=new Date(a,mm,0).getDate(),l0=R.linhas[0].a,j=R.jan;
+ const seis=R.linhas.some(l=>l.a.faixa===6);
+ document.getElementById('doc').innerHTML=`
+ <div class="top"><span></span><img src="__LOGO__" alt="JBC Assessoria Contábil"></div>
+ <h1>Alíquotas de CBS e IBS para as suas notas fiscais</h1>
+ <p class="per">Notas emitidas de 01/${String(mm).padStart(2,'0')}/${a} a ${ult}/${String(mm).padStart(2,'0')}/${a}</p>
+ <p class="emp">${esc(c.nome)}</p><p class="cnpj">CNPJ ${esc(c.cnpj)}</p>
+ <table><thead><tr><th>Atividade</th><th class="n">CBS</th><th class="n">IBS</th><th class="n">CBS + IBS</th></tr></thead><tbody>
+ ${R.linhas.map(l=>`<tr><td>${NOMEAN[l.an]}</td><td class="n">${pct(l.a.cbs)}</td><td class="n">${pct(l.a.ibs)}</td><td class="n">${pct(l.a.tot)}</td></tr>`).join('')}</tbody></table>
+ <h2>Como informar na nota</h2>
+ <p>No emissor de notas, preencha os campos de CBS e de IBS com os percentuais acima, sobre o valor da operação. Exemplo: em uma nota de R$ 1.000,00, ficam CBS de R$ ${brl(1000*l0.cbs)} e IBS de R$ ${brl(1000*l0.ibs)}. Esse é o crédito que o seu cliente pode aproveitar, se ele estiver no regime regular. A sua empresa continua pagando a CBS e o IBS no DAS, junto com os demais tributos do Simples Nacional.</p>
+ <h2>Por que o percentual muda todo mês</h2>
+ <p>A partir de 2027, o percentual depende da faixa do Simples Nacional, calculada com a receita dos 12 meses antes do mês anterior: para ${mx(S.mes)}, a receita de ${mx(j[0])} a ${mx(j[11])}${R.prop?` (proporcional aos ${R.meses} meses de atividade)`:''}, que somou R$ ${brl(R.rbt)} (${l0.faixa}ª faixa, alíquota efetiva de ${pct(l0.ef,2)}). Quando a receita muda, a faixa e o percentual mudam junto. Por isso enviaremos o percentual novo antes de cada mês.</p>
+ ${seis?'<p><i>Como a receita passou de R$ 3,6 milhões, o IBS é recolhido fora do DAS, pelo regime regular. Vamos orientar esse cálculo à parte.</i></p>':''}
+ <p class="leg"><b>Base legal:</b> LC 123/2006, art. 18, §§ 1º e 1º-A, e Anexos I a V (redação da LC 214/2025); Resolução CGSN 140/2018, arts. 59, § 4º, e 60 (redação da Resolução CGSN 196/2026). Em caso de diferença, valem os valores apurados no PGDAS-D.</p>
+ <div class="ass">Qualquer dúvida, fale com a gente.<br><b>${esc(S.ass)}</b></div>
+ <div class="rod"><span>JBC Assessoria Contábil · WhatsApp (81) 98516-6750 · contato@jbccontabil.com.br</span><i>Clareza hoje, confiança no futuro.</i></div>`;
+ const titulo=document.title;
+ document.title=`Aliquotas CBS IBS ${S.mes.slice(5)}-${S.mes.slice(0,4)} - ${(c.nome||c.cnpj).replace(/[\\/:*?"<>|]/g,'')}`;
+ const volta=()=>{document.title=titulo;removeEventListener('afterprint',volta)};
+ addEventListener('afterprint',volta);
+ setTimeout(()=>print(),60);
+}
+let tt;function toast(t,ms=4000){let e=document.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;clearTimeout(tt);tt=setTimeout(()=>e.remove(),ms)}
+
+/* para testes automáticos */
+window.__aliq={aliq,calc,janela,lerExtrato,anexosDe,juntar,comunicado,S:()=>S};
+render();
+</script>
+</body>
+</html>
