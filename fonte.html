@@ -171,7 +171,7 @@ function calc(c,mes,comAnt=true){
  if(mes<PRIMEIRO||mes>ULTIMO){al('falta','Só há tabela para 2027 e 2028.');return R}
  const cons=R.jan.filter(m=>!(c.inicio&&m<c.inicio));
  const falt=cons.filter(m=>!c.rec[m]||isNaN(c.rec[m].v));
- if(falt.length)al('falta','Falta a receita de '+falt.map(mt).join(', ')+'. Leia o extrato do PGDAS-D de um desses meses (ou posterior) ou digite o valor. Se a empresa abriu nesse período, informe o início das atividades.');
+ if(falt.length)al('falta','Falta a receita de '+falt.map(mt).join(', ')+'. Leia o extrato ou a declaração do PGDAS-D de um desses meses (ou posterior) ou digite o valor. Se a empresa abriu nesse período, informe o início das atividades.');
  else if(!cons.length){R.rbt=0;R.prop=true;R.meses=0;al('atencao','A empresa começou depois da janela: o RBT12 vem da receita do próprio mês. Usei a 1ª faixa, que vale enquanto a receita proporcional ficar até R$ 180 mil.')}
  else{const s=cons.reduce((a,m)=>a+c.rec[m].v,0);
   if(cons.length<12){R.prop=true;R.meses=cons.length;R.rbt=s/cons.length*12;al('info',`Início de atividade em ${mt(c.inicio)}: RBT12 proporcional (média de ${cons.length} ${cons.length>1?'meses':'mês'} × 12; LC 123, art. 18, § 2º).`)}
@@ -239,7 +239,7 @@ function achaPA(t){
  return m?m[2]+'-'+m[1]:'';
 }
 function lerExtrato(t){
- if(!/Simples Nacional/i.test(t)&&!/RBT12/.test(t)&&!/PGDAS/i.test(t))throw new Error('não parece um extrato do PGDAS-D');
+ if(!/Simples Nacional/i.test(t)&&!/RBT12/.test(t)&&!/PGDAS/i.test(t))throw new Error('não parece um extrato nem uma declaração do PGDAS-D');
  const cnpj=achaCNPJ(t),pa0=achaPA(t),faltou=[];
  if(!cnpj)faltou.push('CNPJ');
  if(!pa0)faltou.push('período de apuração');
@@ -277,17 +277,19 @@ function juntar(e){
 function mascarar(t){return t.split('\n').map(l=>/nome|raz[aã]o|endere|logradouro|munic|bairro|estabelecimento/i.test(l)?l.replace(/(:\s*).*/,'$1XXXX'):l).join('\n').replace(/\d/g,'9')}
 let diag=[];
 async function lerArquivos(files){
- const ok=[],ruins=[];let ultimo=null;diag=[];
+ const ok=[],ruins=[];let ultimo=null,maxPA='';diag=[];
  for(const f of files){
   let t='';
-  try{t=await textoDoPDF(f);const e=lerExtrato(t);const{c,nova}=juntar(e);ultimo=c;
+  try{t=await textoDoPDF(f);const e=lerExtrato(t);const{c,nova}=juntar(e);ultimo=c;if(e.pa>maxPA)maxPA=e.pa;
    ok.push(`${c.nome||c.cnpj||f.name}${e.pa?`: PA ${mt(e.pa)}`:''}${nova?' (cliente novo)':''}`);
    if(e.faltou.length)diag.push({arq:f.name,falta:e.faltou,t,id:c.id})}
   catch(err){ruins.push(`${f.name}: ${err.message||err}`);diag.push({arq:f.name,falta:[err.message||String(err)],t})}
  }
  if(ultimo&&files.length===1)S.atual=ultimo.id;else if(ultimo&&!atual())S.atual=ultimo.id;
+ // o PGDAS-D do PA X fecha a base das notas de X+2: avança o mês das notas (nunca volta)
+ let avanca='';if(maxPA){let alvo=add(maxPA,2);alvo=alvo<PRIMEIRO?PRIMEIRO:alvo>ULTIMO?ULTIMO:alvo;if(alvo>S.mes){S.mes=alvo;avanca=`Mês das notas: ${mx(alvo)}. `}}
  save();render();
- toast((ok.length?`${ok.length} extrato(s) lido(s). `:'')+(ruins.length?`Não li: ${ruins.join('; ')}`:''),ruins.length?9000:4000);
+ toast((ok.length?`${ok.length} PDF(s) lido(s). `:'')+avanca+(ruins.length?`Não li: ${ruins.join('; ')}`:''),ruins.length?9000:4000);
  if(files.length>1&&ok.length)irPara('mes');
 }
 
@@ -310,8 +312,8 @@ function telaCliente(){
  <div class="row"><div class="c4">${selMes()}</div>
  <div class="c5"><label class="f" for="cli">Cliente</label><select id="cli"><option value="">— escolher —</option>${[...S.clientes].sort((a,b)=>(a.nome||a.cnpj).localeCompare(b.nome||b.cnpj)).map(x=>`<option value="${x.id}"${x.id===S.atual?' selected':''}>${esc(x.nome||x.cnpj||'(sem nome)')}</option>`).join('')}</select></div>
  <div class="c3"><button class="btn s" id="novo" style="width:100%;justify-content:center">Novo cliente</button></div></div>
- <div style="margin-top:20px">${dropZone('Ler extrato do PGDAS-D (PDF)')}</div>${avisoDiag()}`;
- if(!c){h+=`<p class="hint" style="margin-top:18px">Leia o extrato do PGDAS-D de ${mt(janela(S.mes)[11])} (ou posterior) ou clique em <b>Novo cliente</b> para digitar a receita.</p>`;return h+comoCalcula()}
+ <div style="margin-top:20px">${dropZone('Ler extrato ou declaração do PGDAS-D (PDF)')}</div>${avisoDiag()}`;
+ if(!c){h+=`<p class="hint" style="margin-top:18px">Leia o extrato ou a declaração do PGDAS-D de ${mt(janela(S.mes)[11])} (ou posterior) ou clique em <b>Novo cliente</b> para digitar a receita.</p>`;return h+comoCalcula()}
  const R=calc(c,S.mes);
  h+=`<div class="duas"><div class="esq"><h2>Empresa</h2><div class="row"><div class="c8"><label class="f" for="nome">Nome</label><input type="text" id="nome" value="${esc(c.nome)}"></div>
  <div class="c4"><label class="f" for="cnpj">CNPJ</label><input type="text" id="cnpj" value="${esc(c.cnpj)}" inputmode="numeric"></div></div>
@@ -319,7 +321,7 @@ function telaCliente(){
  <div class="ch" id="anexos">${OPAN.map(([v,l])=>`<label><input type="checkbox" value="${v}"${c.anexos.includes(v)?' checked':''}>${l}</label>`).join('')}</div>
  <div class="row" style="margin-top:14px;align-items:start"><div class="c4"${c.anexos.includes('III/V')?'':' hidden'}><label class="f" for="fr">Fator r (%)</label><input type="text" id="fr" value="${esc(c.fr)}" inputmode="decimal" placeholder="ex.: 30,5"><span class="hint">${esc(c.frOrig||'')}</span></div>
  <div class="c4"><label class="f" for="ini">Início das atividades</label><input type="month" id="ini" value="${esc(c.inicio)}"><span class="hint">Só se a empresa abriu há menos de 13 meses.</span></div></div>
- <h2>Receita bruta do mercado interno</h2><span class="hint">Vem dos extratos. Pode digitar ou corrigir: o valor digitado não é trocado por extrato.</span>
+ <h2>Receita bruta do mercado interno</h2><span class="hint">Vem dos extratos e declarações. Pode digitar ou corrigir: o valor digitado não é trocado por extrato.</span>
  <div class="rec">${R.jan.map(k=>{const r=c.rec[k],fora=c.inicio&&k<c.inicio;return`<div class="${!r&&!fora?'miss':''}"><label for="r${k}">${mt(k)}</label><input type="text" id="r${k}" data-m="${k}" value="${fora?'':r?brl(r.v):''}" inputmode="decimal"${fora?' disabled placeholder="antes do início"':''}><span class="o" title="${esc(r?r.o:'')}">${fora?'fora (início)':r?esc(r.o):'falta'}</span></div>`}).join('')}</div>
  </div><div class="dir"><h2>Alíquotas para as notas de ${mx(S.mes)}</h2>
  <div class="kpi"><div><span>RBT12${R.prop?' (proporcional)':''}</span><b>R$ ${brl(R.rbt)}</b></div><div><span>Situação</span><b class="${R.pronto?'ok':'no'}">${R.pronto?'Pronto para enviar':'Falta informação'}</b></div></div>
@@ -336,9 +338,9 @@ function telaCliente(){
 function telaMes(){
  const rs=S.clientes.map(c=>({c,R:calc(c,S.mes)})).sort((a,b)=>(a.c.nome||a.c.cnpj).localeCompare(b.c.nome||b.c.cnpj));
  const prontos=rs.filter(x=>x.R.pronto).length;
- let h=`<h1>Resumo do mês</h1><p class="lead">Todos os clientes salvos neste navegador, com as alíquotas das notas de ${mx(S.mes)}. Leia aqui os extratos do mês de uma vez.</p>
+ let h=`<h1>Resumo do mês</h1><p class="lead">Todos os clientes salvos neste navegador, com as alíquotas das notas de ${mx(S.mes)}. Leia aqui os extratos ou declarações do mês de uma vez.</p>
  <div class="row"><div class="c4">${selMes()}</div><div class="c8"><div class="kpi"><div><span>Clientes</span><b>${rs.length}</b></div><div><span>Prontos para enviar</span><b class="ok">${prontos}</b></div><div><span>Com falta</span><b class="${rs.length-prontos?'no':''}">${rs.length-prontos}</b></div></div></div></div>
- <div style="margin-top:20px">${dropZone('Ler extratos do PGDAS-D do mês (PDF)')}</div>${avisoDiag()}`;
+ <div style="margin-top:20px">${dropZone('Ler extratos ou declarações do PGDAS-D do mês (PDF)')}</div>${avisoDiag()}`;
  if(!rs.length)return h+'<p class="hint" style="margin-top:18px">Nenhum cliente ainda.</p>';
  h+=`<div class="scroll" style="margin-top:24px"><table><thead><tr><th>Cliente</th><th class="n">RBT12</th><th>Anexo</th><th class="n">Faixa</th><th class="n">CBS</th><th class="n">IBS</th><th class="n">Total</th><th>Situação</th><th></th></tr></thead><tbody>`;
  for(const{c,R}of rs){
