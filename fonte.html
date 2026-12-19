@@ -313,7 +313,7 @@ function telaCliente(){
  <div style="margin-top:20px">${dropZone('Ler extrato do PGDAS-D (PDF)')}</div>${avisoDiag()}`;
  if(!c){h+=`<p class="hint" style="margin-top:18px">Leia o extrato do PGDAS-D de ${mt(janela(S.mes)[11])} (ou posterior) ou clique em <b>Novo cliente</b> para digitar a receita.</p>`;return h+comoCalcula()}
  const R=calc(c,S.mes);
- h+=`<h2>Empresa</h2><div class="row"><div class="c8"><label class="f" for="nome">Nome</label><input type="text" id="nome" value="${esc(c.nome)}"></div>
+ h+=`<div class="duas"><div class="esq"><h2>Empresa</h2><div class="row"><div class="c8"><label class="f" for="nome">Nome</label><input type="text" id="nome" value="${esc(c.nome)}"></div>
  <div class="c4"><label class="f" for="cnpj">CNPJ</label><input type="text" id="cnpj" value="${esc(c.cnpj)}" inputmode="numeric"></div></div>
  <h2>Anexo</h2><span class="hint">${c.ativ&&c.ativ.length?'Pelas atividades do extrato. Confira.':'Marque a(s) atividade(s) da empresa.'}</span>
  <div class="ch" id="anexos">${OPAN.map(([v,l])=>`<label><input type="checkbox" value="${v}"${c.anexos.includes(v)?' checked':''}>${l}</label>`).join('')}</div>
@@ -321,7 +321,7 @@ function telaCliente(){
  <div class="c4"><label class="f" for="ini">Início das atividades</label><input type="month" id="ini" value="${esc(c.inicio)}"><span class="hint">Só se a empresa abriu há menos de 13 meses.</span></div></div>
  <h2>Receita bruta do mercado interno</h2><span class="hint">Vem dos extratos. Pode digitar ou corrigir: o valor digitado não é trocado por extrato.</span>
  <div class="rec">${R.jan.map(k=>{const r=c.rec[k],fora=c.inicio&&k<c.inicio;return`<div class="${!r&&!fora?'miss':''}"><label for="r${k}">${mt(k)}</label><input type="text" id="r${k}" data-m="${k}" value="${fora?'':r?brl(r.v):''}" inputmode="decimal"${fora?' disabled placeholder="antes do início"':''}><span class="o" title="${esc(r?r.o:'')}">${fora?'fora (início)':r?esc(r.o):'falta'}</span></div>`}).join('')}</div>
- <h2>Alíquotas para as notas de ${mx(S.mes)}</h2>
+ </div><div class="dir"><h2>Alíquotas para as notas de ${mx(S.mes)}</h2>
  <div class="kpi"><div><span>RBT12${R.prop?' (proporcional)':''}</span><b>R$ ${brl(R.rbt)}</b></div><div><span>Situação</span><b class="${R.pronto?'ok':'no'}">${R.pronto?'Pronto para enviar':'Falta informação'}</b></div></div>
  <div class="res">${R.linhas.map(l=>`<div class="card"><div class="an">${NOMEAN[l.an]}${l.o?` <small>· ${esc(l.o)}</small>`:''}</div>
   <div class="big"><div><span>CBS</span><b>${pct(l.a&&l.a.cbs)}</b></div><div><span>IBS</span><b>${pct(l.a&&l.a.ibs)}</b></div></div>
@@ -329,7 +329,7 @@ function telaCliente(){
  ${alertas(R)}
  <div class="bar"><button class="btn" id="com"${R.pronto?'':' disabled'}>Gerar comunicado (PDF)</button>
  <button class="lnk" id="apaga">Apagar este cliente</button></div>
- ${R.pronto?'':'<span class="hint" style="margin-top:8px">O comunicado só sai quando não há nenhum item “Falta”.</span>'}`;
+ ${R.pronto?'':'<span class="hint" style="margin-top:8px">O comunicado só sai quando não há nenhum item “Falta”.</span>'}</div></div>`;
  return h+comoCalcula();
 }
 
